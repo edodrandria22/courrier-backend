@@ -138,6 +138,10 @@ class VueHistoriqueDetailPersonnesService extends BaseService
         if($this->notEmpty($dto->bordureau)) {
             $conditions[] = new ConditionCriteria('bordureau',$dto->bordureau, 'LIKE');
         }
+        if($this->notEmpty($dto->libelleId))
+        {
+            $conditions[] = new ConditionCriteria('libelleId',$dto->libelleId, '=');
+        }
 
         return $this->search($conditions, $orderCriteria, $paginationCriteria);
     }

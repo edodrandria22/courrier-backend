@@ -39,11 +39,14 @@ SELECT
     m.is_traiter_at,
     m.numero_expediteur,
     m.numero_destinataire,
-    m.bordureau
+    m.bordureau,
+    l.id as libelle_id,
+    l.libelle
 
 FROM Historiques h
 JOIN courriers c ON h.courrier_id = c.id
 LEFT JOIN messages m ON h.message_id = m.id
+LEFT JOIN libelles l ON c.libelle_id = l.id
 WHERE h.deleted_at IS NULL;
 
 

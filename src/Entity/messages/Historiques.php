@@ -2,11 +2,13 @@
 
 namespace App\Entity\messages;
 use App\Entity\courriers\Courriers;
+use App\Entity\courriers\Libelles;
 use App\Entity\utilisateurs\Utilisateurs;
 use Doctrine\ORM\Mapping as ORM;
 use Doctrine\DBAL\Types\Types;
 use App\Entity\utils\BaseEntite;
 use App\Repository\messages\HistoriquesRepository;
+
 
 #[ORM\Entity(repositoryClass: HistoriquesRepository::class)]
 class Historiques extends BaseEntite
@@ -38,6 +40,8 @@ class Historiques extends BaseEntite
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     protected ?\DateTimeImmutable $dateReception = null;
+    #[ORM\ManyToMany(targetEntity: Libelles::class,nullable:true)]
+    private ?Libelles $libelle = null; 
     public function getUtilisateur(): ?Utilisateurs
     {
         return $this->utilisateur;
@@ -118,6 +122,15 @@ class Historiques extends BaseEntite
     public function setDateReception(?\DateTimeImmutable $dateReception): static
     {
         $this->dateReception = $dateReception;
+        return $this;
+    }
+    public function getLibelle(): ?Libelles
+    {
+        return $this->libelle;
+    }
+    public function setLibelle(?Libelles $libelle): static
+    {
+        $this->libelle = $libelle;
         return $this;
     }
 }

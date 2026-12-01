@@ -59,6 +59,12 @@ abstract class BaseVueHistoriqueDetails extends BaseCourriers
     #[ORM\Column(type: "string", length: 200, nullable: true)]
     protected ?string $bordureau = null;
 
+    #[ORM\Column(type: "integer")]
+    protected ?int $libelleId = null;
+    
+    #[ORM\Column(type: "string", length: 200, nullable: true)]
+    protected ?string $libelle = null;
+    
     /**
  * @var DetailPersonnes[]
  */
@@ -258,5 +264,27 @@ abstract class BaseVueHistoriqueDetails extends BaseCourriers
         );
 
         return $data;
+    }
+    
+    public function getLibelleId(): ?int
+    {
+        return $this->libelleId;
+    }
+    
+    public function setLibelleId(?int $libelleId): self
+    {
+        $this->libelleId = $libelleId;
+        return $this;
+    }
+    
+    public function getLibelle(): ?string
+    {
+        return $this->libelle;
+    }
+    
+    public function setLibelle(?string $libelle): self
+    {
+        $this->libelle = $libelle;
+        return $this;
     }
 }

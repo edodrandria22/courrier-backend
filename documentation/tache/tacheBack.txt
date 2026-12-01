@@ -222,3 +222,8 @@ message
 20/10/2026
     --delete courrier -- ok -- 10 mn
     --delete dernier message -- a faire -- 60 mn
+01/12/2026
+    --creer une entite libelle -- a faire -- 15 mn
+    --ajouter une libelle a l'historique du courrier -- a faire -- 15 mn
+    --creer une api pour ajouter une libelle a une courrier -- a faire -- 30 mn
+    --creer une service et api pour voir tous les libelle de chaque utilisateur -- a faire -- 30 mn

@@ -65,4 +65,5 @@ class RechercheCourriersDto
     public ?int $matricule = null;
     public ?string $employeur = null;
     public ?int $entiteId = null;
+    public ?int $libelleId = null;
 }
