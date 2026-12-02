@@ -35,7 +35,7 @@ class LibellesService extends BaseService
     public function saveLibelle(Utilisateurs $user, string $name): Libelles
     {
         $libelle = new Libelles();
-        $libelle->setUser($user);
+        $libelle->setUtilisateur($user);
         $libelle->setName($name);
         return $this->save($libelle);
     }
@@ -49,7 +49,7 @@ class LibellesService extends BaseService
     {
         $libelle = $this->getVerifierById($id);
 
-        $hasAccess = $libelle->getUser()?->getId() === $user->getId();
+        $hasAccess = $libelle->getUtilisateur()?->getId() === $user->getId();
 
         if (!$hasAccess) {
             throw new \Exception("Vous n'avez pas le droit de modifier ce libellé");

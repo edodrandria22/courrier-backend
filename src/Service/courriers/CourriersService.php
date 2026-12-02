@@ -377,7 +377,11 @@ class CourriersService extends BaseService
     public function getNbCourrierLu(Utilisateurs $utilisateurs) : int{
         return $this->vueHistoriqueDetailsService->getNbCourrierLu($utilisateurs);
     }  
-    
+    public function modifierLibelleHistorique(int $idHistorique,Utilisateurs $utilisateur , int $idLibelle): ?VueHistoriqueDetails
+    {
+        $this->historiquesService->modifierLibelle($idHistorique, $utilisateur, $idLibelle);
+        return $this->vueHistoriqueDetailsService->getByHistoriqueId($idHistorique);
+    }
   
     
 }

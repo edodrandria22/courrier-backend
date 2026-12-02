@@ -13,16 +13,16 @@ class Libelles extends BaseNom
 
     #[ORM\ManyToOne(targetEntity: Utilisateurs::class)]
     #[ORM\JoinColumn(nullable: false)]
-    protected ?Utilisateurs $user = null;
+    protected ?Utilisateurs $utilisateur = null;
     
-    public function getUser(): ?Utilisateurs
+    public function getUtilisateur(): ?Utilisateurs
     {
-        return $this->user;
+        return $this->utilisateur;
     }
     
-    public function setUser(?Utilisateurs $user): self
+    public function setUtilisateur(?Utilisateurs $utilisateur): self
     {
-        $this->user = $user;
+        $this->utilisateur = $utilisateur;
         return $this;
     }
 }

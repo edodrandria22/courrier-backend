@@ -11,6 +11,7 @@ use App\Entity\messages\Messages;
 use App\Entity\utilisateurs\Utilisateurs;
 use App\Repository\messages\HistoriquesRepository;
 use App\Service\courriers\NumeroCourriersService;
+use App\Service\courriers\LibellesService;
 use App\Service\utils\BaseService;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -19,6 +20,7 @@ class HistoriquesService extends BaseService
     public function __construct(
         private readonly HistoriquesRepository $repo,
         private readonly NumeroCourriersService $numeroCourriersService,
+        private readonly LibellesService $libellesService,
         EntityManagerInterface $em
     ) {
         parent::__construct($em);
@@ -198,6 +200,32 @@ class HistoriquesService extends BaseService
             new ConditionCriteria('message', $messageId, '='),
         ];
         return $this->search($conditions);
+    }
+    public function modifierLibelle(
+        int $idHistorique,
+        Utilisateurs $utilisateur,
+        int $idLibelle
+    ): Historiques {
+        $this->em->beginTransaction();
+
+        try {
+            $historique = $this->getVerifierById($idHistorique);
+            $libelle = $this->libellesService->getVerifierById($idLibelle);
+
+            $this->verifierUtilisateur($utilisateur, $historique->getUtilisateur(), "modifier l'observation");
+            $this->verifierUtilisateur($utilisateur, $libelle->getUtilisateur(), "ajouter un libellé");
+
+            $this->save($historique);
+
+            $this->em->commit();
+
+            return $historique;
+
+        } catch (\Throwable $e) {
+            $this->em->rollback();
+
+            throw $e;
+        }
     }
     
     

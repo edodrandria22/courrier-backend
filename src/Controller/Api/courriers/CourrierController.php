@@ -482,6 +482,24 @@ class CourrierController extends BaseApiController
             return $this->jsonError($e->getMessage(),  400);
         }
     }
+    #[Route('/historiqueLibelle/{id}', name: 'api_courriers_modifier_libelle', methods: ['PUT'])]
+    #[TokenRequired(['Utilisateur'])]
+    public function ajouterLibelle(int $id, Request $request): JsonResponse
+    {
+        try {
+            $user = $this->getUserFromRequest($request);
+            $data = json_decode($request->getContent(), true);
+            $requiredFields = ['idLibelle'];
+            $this->validatorService->validateRequiredFields($data, $requiredFields);
+
+            $idLibelle = (int)$data['idLibelle'];
+            $vueHistoriqueDetail = $this->courriersService->modifierLibelleHistorique($id, $user, $idLibelle);
+            $excludes = ['deletedAt'];
+            return $this->jsonSuccess($vueHistoriqueDetail->toArray($excludes));
+        } catch (\Throwable $e) {
+            return $this->jsonError($e->getMessage(),  400);
+        }
+    }
 
 
     
