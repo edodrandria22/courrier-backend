@@ -462,9 +462,11 @@ class CourrierController extends BaseApiController
             $user = $this->getUserFromRequest($request);
             $nonTraite = $this->courriersService->getNbCourrierNonTraite($user);
             $lu = $this->courriersService->getNbCourrierLu($user);
+            $attente = $this->courriersService->getNbCourrierEnAttente($user);
             $data = [
                 'nonTraite' => $nonTraite,
                 'nonLu' => $lu,
+                'attente' => $attente,
             ];
             return $this->jsonSuccess($data);
         } catch (\Throwable $e) {

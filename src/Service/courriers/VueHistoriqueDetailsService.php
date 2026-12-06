@@ -214,6 +214,15 @@ class VueHistoriqueDetailsService extends BaseService
     {
         return $this->getNbCourrierIsReadAll($utilisateurs, false);
     }
+    public function getNbCourrierEnAttente(Utilisateurs $utilisateurs) : int
+    {
+        $conditions = [
+            new ConditionCriteria('isSend', false, '='),
+            new ConditionCriteria('isTraiterAt', null, 'IS NULL'),
+            new ConditionCriteria('isAttenteAt',null,'IS NOT NULL')
+        ];
+        return $this->getNbCourrierParUtilisateur($utilisateurs, $conditions);
+    }
     
 
 

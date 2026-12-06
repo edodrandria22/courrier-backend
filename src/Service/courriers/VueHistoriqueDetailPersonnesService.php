@@ -132,8 +132,12 @@ class VueHistoriqueDetailPersonnesService extends BaseService
         // Statut basé sur dateValidation
         if ($this->notEmpty($dto->statut) && $dto->statut === 'finalise') {
             $conditions[] = new ConditionCriteria('dateValidation', null, 'IS NOT NULL');
-        } elseif ($this->notEmpty($dto->statut) && $dto->statut === 'en_cours') {
+        } 
+        elseif ($this->notEmpty($dto->statut) && $dto->statut === 'en_cours') {
             $conditions[] = new ConditionCriteria('dateValidation', null, 'IS NULL');
+        }
+        elseif ($this->notEmpty($dto->statut) && $dto->statut === 'attente') {
+            $conditions[] = new ConditionCriteria('isAttenteAt', null, 'IS NOT NULL');
         }
         if($this->notEmpty($dto->bordureau)) {
             $conditions[] = new ConditionCriteria('bordureau',$dto->bordureau, 'LIKE');

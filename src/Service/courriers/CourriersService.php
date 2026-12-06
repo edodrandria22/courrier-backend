@@ -382,6 +382,9 @@ class CourriersService extends BaseService
         $this->historiquesService->modifierLibelle($idHistorique, $utilisateur, $idLibelle);
         return $this->vueHistoriqueDetailsService->getByHistoriqueId($idHistorique);
     }
+    public function getNbCourrierEnAttente(Utilisateurs $utilisateurs) : int{
+        return $this->vueHistoriqueDetailsService->getNbCourrierEnAttente($utilisateurs);
+    }
   
     
 }
