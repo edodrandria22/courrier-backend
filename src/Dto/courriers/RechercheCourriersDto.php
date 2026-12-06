@@ -55,7 +55,7 @@ class RechercheCourriersDto
     public ?int $numeroDestinataire = null;
 
 
-    #[Assert\Choice(choices: ["en_cours", "finalise","attente"])]
+    #[Assert\Choice(choices: ["en_cours", "finalise","en_attente"])]
     public ?string $statut = null;
     #[Assert\Type(\DateTimeInterface::class)]
     public ?\DateTimeInterface $date = null;

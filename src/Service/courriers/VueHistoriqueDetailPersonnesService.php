@@ -136,7 +136,7 @@ class VueHistoriqueDetailPersonnesService extends BaseService
         elseif ($this->notEmpty($dto->statut) && $dto->statut === 'en_cours') {
             $conditions[] = new ConditionCriteria('dateValidation', null, 'IS NULL');
         }
-        elseif ($this->notEmpty($dto->statut) && $dto->statut === 'attente') {
+        elseif ($this->notEmpty($dto->statut) && $dto->statut === 'en_attente') {
             $conditions[] = new ConditionCriteria('isAttenteAt', null, 'IS NOT NULL');
         }
         if($this->notEmpty($dto->bordureau)) {
