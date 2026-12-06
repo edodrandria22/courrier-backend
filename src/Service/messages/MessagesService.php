@@ -291,6 +291,12 @@ class MessagesService extends BaseService
         if ($message->getDateValidation() !== null) {
             throw new Exception("Seule le dernier message peut être transferé.");
         }
+        if($message->getIsTraiterAt() !== null){
+            throw new Exception("Le courrier est déja traité.");
+        }
+        if($message->getIsAttenteAt() !== null){
+            throw new Exception("Le courrier est en attente.");
+        }
     }
 
 
@@ -410,6 +416,9 @@ class MessagesService extends BaseService
         if($dernierMessage== null)
         {
             throw new Exception("Le message du courrierId $courrierId n'existe pas.");
+        }
+        if($dernierMessage->getIsAttenteAt() !== null) {
+            throw new Exception("Le message est en attente, enlever d'abord l'attente.");
         }
         if ($dernierMessage->getIsReadAt() === null) {
             $dernierMessage->setIsReadAt($date);
@@ -603,6 +612,29 @@ class MessagesService extends BaseService
             $this->deleteMessage($message);
             
             $this->em->getConnection()->commit();
+        } catch (\Throwable $e) {
+            $this->em->getConnection()->rollBack();
+            throw $e;
+        }
+    }
+    private function validateUserCanManageMessage(Utilisateurs $user, Messages $message): void
+    {
+        if($message->getIsReadAt() === null) {
+            throw new Exception("Le message doit être lu avant de pouvoir être mis en attente");
+        }
+        if ($message->getDestinataire()->getId() !== $user->getId()) {
+            throw new Exception("Vous n'êtes pas le destinataire de ce message");
+        }
+    }
+    public function mettreAttenteOrEnleverAttenteMessage(int $id, Utilisateurs $user): Messages{
+        $this->em->getConnection()->beginTransaction();
+        try {
+            $message = $this->getVerifierById($id);
+            $this->validateUserCanManageMessage($user, $message);
+            $message->setIsAttenteAt($message->getIsAttenteAt() ? null : new DateTimeImmutable());
+            $this->save($message);
+            $this->em->getConnection()->commit();
+            return $message;
         } catch (\Throwable $e) {
             $this->em->getConnection()->rollBack();
             throw $e;

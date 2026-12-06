@@ -67,7 +67,8 @@ class VueHistoriqueDetailsService extends BaseService
         PaginationCriteria $paginationCriteria,
         bool $isSend,
         ?bool $isTraiterAt = null,
-        ?bool $isRecu = null
+        ?bool $isRecu = null,
+        ?bool $isAttenteAt = null
     ): array {
         $conditions = [
             new ConditionCriteria('utilisateurId', $user->getId(), '='),
@@ -91,6 +92,13 @@ class VueHistoriqueDetailsService extends BaseService
             $orderCriteria = $isRecu
                 ? new OrderCriteria('isReadAt', 'DESC')
                 : $orderCriteria;
+        }
+        if ($isAttenteAt !== null) {
+            $conditions[] = new ConditionCriteria(
+                'isAttenteAt',
+                null,
+                $isAttenteAt ? 'IS NOT NULL' : 'IS NULL'
+            );
         }
 
         $historiques = $this->search($conditions, $orderCriteria, $paginationCriteria);
@@ -193,6 +201,7 @@ class VueHistoriqueDetailsService extends BaseService
         $conditions = [
             new ConditionCriteria('isSend', false, '='),
             new ConditionCriteria('isTraiterAt', null, 'IS NULL'),
+            new ConditionCriteria('isAttenteAt', null, 'IS NULL'),
             new ConditionCriteria('isReadAt',null,$isRead ? 'IS NOT NULL' : 'IS NULL')
         ];
         return $this->getNbCourrierParUtilisateur($utilisateurs, $conditions);

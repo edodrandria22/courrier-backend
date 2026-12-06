@@ -15,6 +15,9 @@ class Libelles extends BaseNom
     #[ORM\JoinColumn(nullable: false)]
     protected ?Utilisateurs $utilisateur = null;
     
+    #[ORM\Column(type: 'boolean', options: ['default' => true])]
+    protected ?bool $canDelete = true;
+    
     public function getUtilisateur(): ?Utilisateurs
     {
         return $this->utilisateur;
@@ -25,4 +28,16 @@ class Libelles extends BaseNom
         $this->utilisateur = $utilisateur;
         return $this;
     }
+    
+    public function getCanDelete(): ?bool
+    {
+        return $this->canDelete;
+    }
+    
+    public function setCanDelete(?bool $canDelete): self
+    {
+        $this->canDelete = $canDelete;
+        return $this;
+    }
+    
 }

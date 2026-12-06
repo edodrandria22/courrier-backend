@@ -211,6 +211,7 @@ class HistoriquesService extends BaseService
         try {
             $historique = $this->getVerifierById($idHistorique);
             $libelle = $this->libellesService->getVerifierById($idLibelle);
+            $this->libellesService->ajouterDelete($libelle);
 
             $this->verifierUtilisateur($utilisateur, $historique->getUtilisateur(), "modifier l'observation");
             $this->verifierUtilisateur($utilisateur, $libelle->getUtilisateur(), "ajouter un libellé");

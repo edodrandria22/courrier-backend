@@ -168,5 +168,19 @@ class MessageController extends BaseApiController
             return $this->jsonError($e->getMessage(), $e->getCode() ?: 400);
         }
     }
+    #[Route('/{id}/attente', name: 'api_messages_attente', methods: ['PATCH'], requirements: ['id' => '\d+'])]
+    #[TokenRequired]
+    public function attente(int $id, Request $request): JsonResponse
+    {
+        try {
+            $user = $this->getUserFromRequest($request);
+            $message = $this->messagesService->mettreAttenteOrEnleverAttenteMessage($id, $user);
+            $excludes = ['createdAt', 'deletedAt'];
+            $data = $message->toArray($excludes);
+            return $this->jsonSuccess($data);
+        } catch (\Throwable $e) {
+            return $this->jsonError($e->getMessage(), $e->getCode() ?: 400);
+        }
+    }
 
 }

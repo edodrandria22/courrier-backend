@@ -61,17 +61,19 @@ class CourrierController extends BaseApiController
             $dateParam = $request->query->get('date');
             $value = $request->query->get('isTraiterAt');
             $valueRecu = $request->query->get('isRecu');
+            $valueAttente = $request->query->get('isEnAttente');
 
             $isTraiterAt = $this->validatorService->toNullableBool($value);
             
             $isRecu = $this->validatorService->toNullableBool($valueRecu);
+            $isAttenteAt = $this->validatorService->toNullableBool($valueAttente);
             $date = $dateParam ? new DateTimeImmutable($dateParam) : new DateTimeImmutable();
             $limitParam = $request->query->get('limit');
             $limit = $limitParam ? (int)$limitParam : ($_ENV['LIMIT_PAGINATIONS'] ?? 10);
             $paginationCriteria = new PaginationCriteria($date, $limit);
             $orderCriteria = new OrderCriteria();
             $orderCriteria->setField("dateMessage");
-            $courriers = $this->courriersService->getAllByUserJson($user, $orderCriteria, $paginationCriteria,false,$isTraiterAt,$isRecu);
+            $courriers = $this->courriersService->getAllByUserJson($user, $orderCriteria, $paginationCriteria,false,$isTraiterAt,$isRecu,$isAttenteAt);
             
             return $this->jsonSuccess($courriers);
         } catch (\Throwable $e) {

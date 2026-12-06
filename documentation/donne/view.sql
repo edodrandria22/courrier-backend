@@ -37,6 +37,7 @@ SELECT
     m.is_read_at,
     h.date_reception,
     m.is_traiter_at,
+    m.is_attente_at,
     m.numero_expediteur,
     m.numero_destinataire,
     m.bordureau,

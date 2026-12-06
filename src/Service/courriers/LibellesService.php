@@ -64,6 +64,28 @@ class LibellesService extends BaseService
     {
         return $this->updateLibelle($id, $dto->getName(), $user);
     }
+    public function ajouterDelete(Libelles $libelles): void
+    {
+        if($libelles->getCanDelete()){
+            $libelles->setCanDelete(false);
+            $this->save($libelles);
+        }
+    }
+    
+    public function deleteLibelle(int $id, Utilisateurs $user): void
+    {
+        $libelle = $this->getVerifierById($id);
+
+        $hasAccess = $libelle->getUtilisateur()?->getId() === $user->getId();
+
+        if (!$hasAccess) {
+            throw new \Exception("Vous n'avez pas le droit de supprimer ce libellé");
+        }
+        if(!$libelle->getCanDelete()){
+            throw new \Exception("Ce libellé ne peut pas être supprimé, il est utilisé dans d'autres entités");
+        }
+        $this->delete($libelle);
+    }
     
     
     

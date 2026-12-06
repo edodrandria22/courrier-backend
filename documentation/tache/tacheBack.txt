@@ -236,5 +236,9 @@ message
     --mettre libelle une seule fois au login -- ok --30 mn 
     --recherche avec libelle -- a faire -- 60 mn
     --modifier historique avec libelle -- ok -- 60 mn
-    --modifier une libelle a chaque historique -- a faire -- 30 mn
---mettre en attente une courrier -- a faire -- 60 mn
+    --modifier une libelle a chaque historique -- ok -- 30 mn
+06/12/2026
+    --mettre en attente une courrier -- a faire -- 80 mn
+        --ajouter isAttenteAt sur le message -- a faire -- 20 mn
+        --mettre en attente une courrier -- a faire -- 30 mn
+        --changer la recherche par utilisateur d'un courrier avec isAttenteAt -- a faire -- 30 mn

@@ -65,6 +65,9 @@ abstract class BaseVueHistoriqueDetails extends BaseCourriers
     #[ORM\Column(type: "string", length: 200, nullable: true)]
     protected ?string $libelle = null;
     
+    #[ORM\Column(type: "datetime_immutable", nullable: true)]
+    protected ?\DateTimeImmutable $isAttenteAt = null;
+    
     /**
  * @var DetailPersonnes[]
  */
@@ -285,6 +288,16 @@ abstract class BaseVueHistoriqueDetails extends BaseCourriers
     public function setLibelle(?string $libelle): self
     {
         $this->libelle = $libelle;
+        return $this;
+    }
+    
+    public function getIsAttenteAt(): ?\DateTimeImmutable
+    {
+        return $this->isAttenteAt;
+    }
+    public function setIsAttenteAt(?\DateTimeImmutable $isAttenteAt): static
+    {
+        $this->isAttenteAt = $isAttenteAt;
         return $this;
     }
 }

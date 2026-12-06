@@ -198,12 +198,12 @@ class CourriersService extends BaseService
         }
         return $data;
     }
-    public function getAllByUser(Utilisateurs $user,OrderCriteria $orderCriteria,PaginationCriteria $paginationCriteria,bool $isSend, ?bool $isTraiterAt = null,?bool $isRecu = null): array
+    public function getAllByUser(Utilisateurs $user,OrderCriteria $orderCriteria,PaginationCriteria $paginationCriteria,bool $isSend, ?bool $isTraiterAt = null,?bool $isRecu = null,?bool $isAttenteAt = null): array
     {
-        $result = $this->vueHistoriqueDetailsService->getHistoriques($user, $orderCriteria,$paginationCriteria,$isSend,$isTraiterAt,$isRecu);
+        $result = $this->vueHistoriqueDetailsService->getHistoriques($user, $orderCriteria,$paginationCriteria,$isSend,$isTraiterAt,$isRecu,$isAttenteAt);
         return $result;
     }
-    public function getAllByUserJson(Utilisateurs $user,OrderCriteria $orderCriteria,PaginationCriteria $paginationCriteria,bool $isSend,?bool $isTraiterAt = null,?bool $isRecu = null): array
+    public function getAllByUserJson(Utilisateurs $user,OrderCriteria $orderCriteria,PaginationCriteria $paginationCriteria,bool $isSend,?bool $isTraiterAt = null,?bool $isRecu = null,?bool $isAttenteAt = null): array
     {
         if($isRecu == true) {
             $orderCriteria= new OrderCriteria('isReadAt','DESC');
@@ -212,7 +212,7 @@ class CourriersService extends BaseService
             $orderCriteria= new OrderCriteria('isTraiterAt','DESC');
         }
         $exclude = ['deletedAt','utilisateurId','destinataireId','expediteurId','dateReception'];
-        $historique = $this->getAllByUser($user, $orderCriteria, $paginationCriteria, $isSend, $isTraiterAt, $isRecu);
+        $historique = $this->getAllByUser($user, $orderCriteria, $paginationCriteria, $isSend, $isTraiterAt, $isRecu, $isAttenteAt);
         return $this->vueHistoriqueDetailsService->transformerArrayUtilisateur($historique, $exclude);
     }
 

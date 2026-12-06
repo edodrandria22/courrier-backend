@@ -48,8 +48,9 @@ class Messages extends BaseValidation
     
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     protected ?string $bordureau = null;
-
-
+    
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    protected ?\DateTimeInterface $isAttenteAt = null;
 
     public function __construct()
     {
@@ -150,7 +151,17 @@ class Messages extends BaseValidation
         $this->bordureau = $bordureau;
         return $this;
     }
+    
+    public function getIsAttenteAt(): ?\DateTimeInterface
+    {
+        return $this->isAttenteAt;
+    }
 
+    public function setIsAttenteAt(?\DateTimeInterface $isAttenteAt): static
+    {
+        $this->isAttenteAt = $isAttenteAt;
+        return $this;
+    }
 
 
     /**

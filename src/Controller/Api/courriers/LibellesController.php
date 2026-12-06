@@ -73,5 +73,17 @@ class LibellesController extends BaseApiController
             return $this->jsonError($e->getMessage(),  400);
         }
     }
+    #[Route('/{id}', name: 'api_libelles_supprimer', methods: ['DELETE'])]
+    #[TokenRequired(['Utilisateur'])]
+    public function supprimer(int $id, Request $request): JsonResponse
+    {
+        try {
+            $user = $this->getUserFromRequest($request);
+            $this->libellesService->deleteLibelle($id, $user);
+            return $this->jsonSuccess(['message' => 'Libellé supprimé avec succès']);
+        } catch (\Throwable $e) {
+            return $this->jsonError($e->getMessage(),  400);
+        }
+    }
 
 }
