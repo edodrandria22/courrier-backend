@@ -214,7 +214,8 @@ class HistoriquesService extends BaseService
 
             $this->verifierUtilisateur($utilisateur, $historique->getUtilisateur(), "modifier l'observation");
             $this->verifierUtilisateur($utilisateur, $libelle->getUtilisateur(), "ajouter un libellé");
-
+            
+            $historique->setLibelle($libelle);
             $this->save($historique);
 
             $this->em->commit();

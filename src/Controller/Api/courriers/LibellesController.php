@@ -20,7 +20,7 @@ class LibellesController extends BaseApiController
         
     }
     #[Route('', name: 'api_libelles_index', methods: ['GET'])]
-    #[TokenRequired(['Utilisateur'])]
+    #[TokenRequired()]
     public function index(Request $request): JsonResponse
     {
         try {

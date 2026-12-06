@@ -228,5 +228,13 @@ message
     --creer une api pour ajouter , ou modifer une libelle a une courrier -- ok -- 30 mn
     --creer une service et api pour voir tous les libelle de chaque utilisateur -- ok -- 30 mn
 02/12/2026
-    --creer une api pour ajouter libelle -- a faire -- 30 mn
-    
+    --creer une api pour ajouter libelle -- ok -- 30 mn
+04/12/2026    
+    --test api -- ok -- 60 mn
+    --creation de la page libelle -- ok -- 60 mn
+    --adapter la page de creation ou modification libelle avec theme -- ok -- 30 mn
+    --mettre libelle une seule fois au login -- ok --30 mn 
+    --recherche avec libelle -- a faire -- 60 mn
+    --modifier historique avec libelle -- ok -- 60 mn
+    --modifier une libelle a chaque historique -- a faire -- 30 mn
+--mettre en attente une courrier -- a faire -- 60 mn

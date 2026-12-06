@@ -40,8 +40,11 @@ class Historiques extends BaseEntite
 
     #[ORM\Column(type: "datetime_immutable", nullable: true)]
     protected ?\DateTimeImmutable $dateReception = null;
-    #[ORM\ManyToMany(targetEntity: Libelles::class,nullable:true)]
-    private ?Libelles $libelle = null; 
+    
+    #[ORM\ManyToOne(targetEntity: Libelles::class)]
+    #[ORM\JoinColumn(nullable: true)]
+    protected ?Libelles $libelle = null; 
+    
     public function getUtilisateur(): ?Utilisateurs
     {
         return $this->utilisateur;

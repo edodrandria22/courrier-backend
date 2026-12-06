@@ -638,3 +638,208 @@ Retourne le contenu binaire brut du fichier (non JSON) avec les headers :
     ]
 }
 ```
+
+
+# API – Gestion des libellés
+
+## 1. Créer un libellé
+
+Permet de créer un nouveau libellé dans le système.
+
+### Endpoint
+
+```http
+POST http://localhost:8000/libelles
+```
+
+**Header:** `Content-Type: application/json`
+
+**Authorization:** `eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ5b3VyLWFwcCIsImF1ZCI6InlvdXItY2xpZW50IiwiaWF0IjoxNzczMjk4MTg2LjE2NjQ4OSwiZXhwIjoxNzczMzAxNzg2LjE2NjQ4OSwiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IkFkbWluIiwiYWRyZXNzZSI6IkFua2F0c28gLCBwb3J0ZSAxMDQiLCJpZCI6MSwicm9sZSI6IkFkbWluIn0.qaMEC_5W3hgEU5fnavlRuzfZFViP22dZ-CPppZRvDjE`
+
+
+### Body (JSON)
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `name` | string | Oui | Nom du libellé à créer |
+
+**Exemple de requête :**
+
+```json
+{
+    "name": "Marie"
+}
+```
+
+### Réponse en cas de succès
+
+**Code HTTP :** `201 Created` (à confirmer selon ton API)
+
+```json
+{
+    "status": "success",
+    "data": {
+        "name": "Marie",
+        "id": 1
+    }
+}
+```
+
+### Description de la réponse
+
+| Champ | Type | Description |
+|---|---|---|
+| `status` | string | Statut de l'opération |
+| `data` | object | Informations du libellé créé |
+| `data.id` | integer | Identifiant du libellé |
+| `data.name` | string | Nom du libellé |
+
+
+### Réponse en cas de succès
+
+```json
+{
+    "status": "success",
+    "data": {
+        "name": "Marie",
+        "id": 1
+    }
+}
+```
+
+
+# API – Gestion des libellés
+
+## 2. Récupérer tous les libellés de l'utilisateur
+
+Permet de récupérer la liste de tous les libellés associés à l'utilisateur connecté.
+
+### Endpoint
+
+```http
+GET http://localhost:8000/libelles
+```
+
+**Header:** `Content-Type: application/json`
+
+**Authorization:** `eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ5b3VyLWFwcCIsImF1ZCI6InlvdXItY2xpZW50IiwiaWF0IjoxNzczMjk4MTg2LjE2NjQ4OSwiZXhwIjoxNzczMzAxNzg2LjE2NjQ4OSwiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IkFkbWluIiwiYWRyZXNzZSI6IkFua2F0c28gLCBwb3J0ZSAxMDQiLCJpZCI6MSwicm9sZSI6IkFkbWluIn0.qaMEC_5W3hgEU5fnavlRuzfZFViP22dZ-CPppZRvDjE`
+
+
+### Paramètres
+
+Aucun paramètre n'est nécessaire.
+
+### Réponse en cas de succès
+
+**Code HTTP :** `200 OK` (à confirmer selon ton API)
+
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "name": "Marie",
+            "id": 1
+        }
+    ]
+}
+```
+
+### Description de la réponse
+
+| Champ | Type | Description |
+|---|---|---|
+| `status` | string | Statut de l'opération |
+| `data` | array | Liste des libellés de l'utilisateur |
+| `data[].id` | integer | Identifiant du libellé |
+| `data[].name` | string | Nom du libellé |
+
+### Exemple avec cURL
+
+```bash
+curl -X GET http://localhost:8000/libelles \
+-H "Content-Type: application/json" \
+-H "Accept: application/json" \
+-H "Authorization: Bearer <token>"
+```
+
+### Remarques
+
+- L'API retourne uniquement les libellés accessibles à l'utilisateur connecté, selon les règles de permissions définies dans le backend.
+- Si aucun libellé n'existe, le champ `data` retourne un tableau vide.
+
+### Exemple sans libellé
+
+```json
+{
+    "status": "success",
+    "data": []
+}
+```
+
+# API – Gestion des libellés
+
+## 3. Modifier un libellé
+
+Permet de modifier libellé dans le système.
+
+### Endpoint
+
+```http
+POST http://localhost:8000/libelles/5
+```
+
+**Header:** `Content-Type: application/json`
+
+**Authorization:** `eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJ5b3VyLWFwcCIsImF1ZCI6InlvdXItY2xpZW50IiwiaWF0IjoxNzczMjk4MTg2LjE2NjQ4OSwiZXhwIjoxNzczMzAxNzg2LjE2NjQ4OSwiZW1haWwiOiJhZG1pbkBnbWFpbC5jb20iLCJub20iOiJBZG1pbiIsInByZW5vbSI6IkFkbWluIiwiYWRyZXNzZSI6IkFua2F0c28gLCBwb3J0ZSAxMDQiLCJpZCI6MSwicm9sZSI6IkFkbWluIn0.qaMEC_5W3hgEU5fnavlRuzfZFViP22dZ-CPppZRvDjE`
+
+
+### Body (JSON)
+
+| Champ | Type | Obligatoire | Description |
+|---|---|---|---|
+| `name` | string | Oui | Nom du libellé à créer |
+
+**Exemple de requête :**
+
+```json
+{
+    "name": "Marie"
+}
+```
+
+### Réponse en cas de succès
+
+**Code HTTP :** `201 Created` (à confirmer selon ton API)
+
+```json
+{
+    "status": "success",
+    "data": {
+        "name": "Marie",
+        "id": 1
+    }
+}
+```
+
+### Description de la réponse
+
+| Champ | Type | Description |
+|---|---|---|
+| `status` | string | Statut de l'opération |
+| `data` | object | Informations du libellé créé |
+| `data.id` | integer | Identifiant du libellé |
+| `data.name` | string | Nom du libellé |
+
+
+### Réponse en cas de succès
+
+```json
+{
+    "status": "success",
+    "data": {
+        "name": "Marie",
+        "id": 5
+    }
+}
+```
