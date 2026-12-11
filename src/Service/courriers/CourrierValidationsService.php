@@ -87,34 +87,6 @@ class CourrierValidationsService extends BaseService
             throw $e;
         }
     }
-    
-    // public function updateDto(Utilisateurs $utilisateur,CourrierValidations $courrierValidation, CourriersValidationsDto $dto, array $fichiers = []): CourrierValidations
-    // {
-    //     $this->em->getConnection()->beginTransaction();
-    //     try {
-    //         if($courrierValidation->getCreateur()->getId() != $utilisateur->getId()){
-    //             throw new Exception("Seule l'auteur du courrier peut le modifier son courrier");
-    //         }
-    //         if ($courrierValidation->getDateValidation()) {
-    //             throw new Exception("Le courrier a déjà été validé, vous ne pouvez plus le modifier");
-    //         }
-    //         $courrierValidation->setObject($dto->getObject());
-    //         $courrierValidation->setVille($dto->getVille());
-    //         $courrierValidation->setDateDebut($dto->getDateDebut());
-    //         $courrierValidation->setDateFin($dto->getDateFin());
-    //         $courrierValidation->setObservation($dto->getObservation());
-    //         $courrierValidation->setNumeroDepart($dto->getNumeroDepart());
-    //         $this->detailPersonnesValidationsService->deleteDetailPersonneValidation($courrierValidation->getId());
-    //         $this->genererListeDetailPersonne($dto, $courrierValidation);
-    //         $result = $this->save($courrierValidation);
-    //         $this->fichiersValidationsService->persistFiles($fichiers, $courrierValidation);
-    //         $this->em->getConnection()->commit();
-    //         return $result;
-    //     } catch (Exception $e) {
-    //         $this->em->getConnection()->rollBack();
-    //         throw $e;
-    //     }
-    // }
     private function isValideCourrierValidation(CourrierValidations $courrierValidation, String $message): void
     {
         if ($courrierValidation->getDateValidation()) {
@@ -300,6 +272,11 @@ class CourrierValidationsService extends BaseService
             $result[] = $this->tranformerEnJson($item);
         }
         return $result;
+    }
+    public function deleteCourrierValidationId(int $courrierValidationId): void
+    {
+        $courrierValidation = $this->getVerifierById($courrierValidationId);
+        $this->delete($courrierValidation);
     }
     
     

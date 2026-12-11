@@ -123,6 +123,17 @@ class CourrierValidationController extends BaseApiController
             return $this->jsonError($e->getMessage(),  400);
         }
     }
+    #[Route('/{id}', name: 'api_courriers_validation_delete', methods: ['DELETE'], requirements: ['id' => '\d+'])]
+    #[TokenRequired(['Admin'])]
+    public function delete(int $id): JsonResponse
+    {
+        try {
+            $this->courrierValidationService->deleteCourrierValidationId($id);
+            return $this->jsonSuccess("Suppression effectuée avec succès");
+        } catch (\Throwable $e) {
+            return $this->jsonError($e->getMessage(),  400);
+        }
+    }
 }
         
 
